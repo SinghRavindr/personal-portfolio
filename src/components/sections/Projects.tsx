@@ -102,7 +102,7 @@ export default function Projects() {
 
                   <h3 className="display-font text-2xl text-zinc-100 md:text-3xl">
 
-                    There's more on{" "}
+                    There&apos;s more on{" "}
 
                     <span className="italic text-violet-300">
                       GitHub.

@@ -1023,3 +1023,710 @@ a {
     transition: none !important;
   }
 }
+
+
+
+/* =========================================
+   CODING PLATFORM CARDS
+========================================= */
+
+.coding-platform-content {
+  position: relative;
+
+  z-index: 2;
+
+  transform: translateZ(0);
+
+  transition:
+    transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-hover-card[data-hovered="true"]
+.coding-platform-content {
+  transform: translateZ(25px);
+}
+
+.coding-platform-logo {
+  transform: translateZ(0);
+
+  transition:
+    transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+}
+
+.project-hover-card[data-hovered="true"]
+.coding-platform-logo {
+  transform:
+    translateZ(35px)
+    translateY(-5px)
+    rotate(-6deg)
+    scale(1.12);
+
+  box-shadow:
+    0 0 30px color-mix(
+      in srgb,
+      var(--project-color) 23%,
+      transparent
+    );
+}
+
+/* =========================================
+   ACHIEVEMENT CAROUSEL
+========================================= */
+
+.achievement-carousel
+.project-carousel-window {
+  max-width: 1100px;
+}
+
+.achievement-carousel
+.project-carousel-track {
+  --slide-width: min(350px, 78vw);
+
+  gap: 28px;
+
+  padding-block: 45px 55px;
+}
+
+.achievement-carousel
+.project-carousel-slide[data-active="false"] {
+  opacity: 0.6;
+}
+
+.achievement-carousel
+.project-carousel-slide:hover {
+  opacity: 1;
+}
+
+.achievement-card-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  transform-style: preserve-3d;
+}
+
+/* =========================================
+   ACHIEVEMENT VISUAL HEADER
+========================================= */
+
+.achievement-visual {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  height: 165px;
+
+  margin: 10px 10px 0;
+
+  overflow: hidden;
+
+  border: 1px solid;
+
+  border-radius: 22px;
+
+  transform: translateZ(0);
+
+  transition:
+    transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+
+.achievement-visual-grid {
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 24px 24px;
+
+  mask-image:
+    radial-gradient(
+      ellipse at center,
+      black,
+      transparent 85%
+    );
+}
+
+.achievement-icon-ring {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 116px;
+  height: 116px;
+
+  border: 1px dashed;
+
+  border-radius: 50%;
+
+  transition:
+    transform 0.6s ease;
+}
+
+.achievement-icon-box {
+  display: grid;
+  place-items: center;
+
+  width: 80px;
+  height: 80px;
+
+  border: 1px solid;
+
+  border-radius: 25px;
+
+  backdrop-filter: blur(12px);
+
+  transition:
+    transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.4s ease;
+}
+
+.project-hover-card[data-hovered="true"]
+.achievement-visual {
+  transform:
+    translateZ(42px)
+    translateY(-7px)
+    scale(1.035);
+
+  box-shadow:
+    0 15px 30px
+    rgba(0, 0, 0, 0.45);
+}
+
+.project-hover-card[data-hovered="true"]
+.achievement-icon-ring {
+  transform: rotate(14deg);
+}
+
+.project-hover-card[data-hovered="true"]
+.achievement-icon-box {
+  transform:
+    rotate(-20deg)
+    scale(1.12);
+
+  box-shadow:
+    0 0 35px color-mix(
+      in srgb,
+      var(--project-color) 25%,
+      transparent
+    );
+}
+
+/* =========================================
+   ACHIEVEMENT TYPOGRAPHY
+========================================= */
+
+.achievement-info {
+  padding: 22px 23px 25px;
+
+  transform: translateZ(0);
+
+  transition:
+    transform 0.45s
+    cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-hover-card[data-hovered="true"]
+.achievement-info {
+  transform: translateZ(22px);
+}
+
+.achievement-title {
+  margin-top: 15px;
+
+  font-family:
+    var(--font-playfair),
+    Georgia,
+    serif;
+
+  font-size: clamp(24px, 2.5vw, 30px);
+
+  font-weight: 500;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.035em;
+
+  color: #f4f4f5;
+}
+
+.achievement-description {
+  margin-top: 15px;
+
+  font-family:
+    var(--font-inter),
+    Arial,
+    sans-serif;
+
+  font-size: 13px;
+
+  line-height: 1.85;
+
+  color: #b4b4bf;
+}
+
+/* =========================================
+   DRAGGING AND RESPONSIVENESS
+========================================= */
+
+.project-carousel-track[data-dragging="true"]
+.achievement-visual,
+
+.project-carousel-track[data-dragging="true"]
+.achievement-info,
+
+.project-carousel-track[data-dragging="true"]
+.achievement-icon-ring,
+
+.project-carousel-track[data-dragging="true"]
+.achievement-icon-box {
+  transform: none !important;
+}
+
+@media (max-width: 640px) {
+  .achievement-carousel
+  .project-carousel-track {
+    --slide-width: min(310px, 76vw);
+
+    gap: 20px;
+
+    padding-block: 30px 40px;
+  }
+
+  .achievement-visual {
+    height: 145px;
+    border-radius: 19px;
+  }
+
+  .achievement-info {
+    padding: 19px 18px 22px;
+  }
+
+  .achievement-title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce),
+       (hover: none) {
+
+  .coding-platform-content,
+  .coding-platform-logo,
+  .achievement-visual,
+  .achievement-icon-ring,
+  .achievement-icon-box,
+  .achievement-info {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   STAGE 6 — RESUME VIEWER
+========================================= */
+
+.resume-viewer {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 26px;
+  background: #111116;
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.45),
+    0 0 50px rgba(139, 92, 246, 0.05);
+}
+
+.resume-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  background: #15141c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.resume-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #a1a1aa;
+}
+
+.resume-controls button,
+.resume-pagination button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #a1a1aa;
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.resume-controls button:hover,
+.resume-pagination button:hover {
+  background: rgba(139, 92, 246, 0.12);
+  color: #c4b5fd;
+}
+
+.resume-controls button:disabled,
+.resume-pagination button:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.resume-document {
+  max-height: 1100px;
+  overflow: auto;
+  padding: 24px 12px;
+  background: #1c1b24;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #45385e transparent;
+}
+
+.resume-paper {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.resume-paper .react-pdf__Page {
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.35);
+}
+
+.resume-paper .react-pdf__Page__canvas {
+  display: block;
+}
+
+.resume-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 10px;
+  color: #a1a1aa;
+  font-size: 12px;
+  background: #15141c;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.resume-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 0;
+  background: #111116;
+}
+
+.resume-viewer:fullscreen .resume-document {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.contact-info-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 23px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  background: rgba(17, 17, 22, 0.75);
+  transition:
+    transform 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.contact-info-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.25);
+  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.07);
+}
+
+.contact-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  border-radius: 14px;
+  background: rgba(139, 92, 246, 0.09);
+  color: #a78bfa;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.contact-info-card:hover .contact-icon {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.15);
+}
+
+.contact-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: #71717a;
+  cursor: pointer;
+  transition:
+    color 200ms ease,
+    background 200ms ease;
+}
+
+.contact-action:hover {
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.contact-form-panel {
+  position: relative;
+  padding: 36px;
+  border: 1px solid rgba(167, 139, 250, 0.12);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgba(24, 21, 33, 0.85),
+    rgba(15, 15, 20, 0.95)
+  );
+}
+
+.contact-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #b8b8c2;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.contact-input {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(8, 8, 13, 0.65);
+  color: #f4f4f5;
+  font-size: 13px;
+  line-height: 1.7;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.contact-input::placeholder {
+  color: #62626d;
+}
+
+.contact-input:hover {
+  border-color: rgba(167, 139, 250, 0.2);
+}
+
+.contact-input:focus {
+  border-color: rgba(167, 139, 250, 0.65);
+  background: rgba(12, 10, 20, 0.95);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.09);
+}
+
+.contact-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid rgba(196, 181, 253, 0.24);
+  border-radius: 13px;
+  background: linear-gradient(
+    120deg,
+    #8b5cf6,
+    #7042d4
+  );
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.16);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    filter 250ms ease;
+}
+
+.contact-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.12);
+  box-shadow: 0 12px 40px rgba(139, 92, 246, 0.28);
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.portfolio-footer {
+  position: relative;
+  border-top: 1px solid rgba(167, 139, 250, 0.1);
+  background: linear-gradient(
+    180deg,
+    rgba(139, 92, 246, 0.025),
+    transparent
+  );
+}
+
+.footer-social,
+.footer-top-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition:
+    transform 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.footer-social:hover,
+.footer-top-button:hover {
+  transform: translateY(-4px);
+  color: #c4b5fd;
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.08);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.12);
+}
+
+.footer-top-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+}
+
+.contact-action:focus-visible,
+.contact-submit:focus-visible,
+.footer-social:focus-visible,
+.footer-top-button:focus-visible,
+.resume-controls button:focus-visible,
+.resume-pagination button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   STAGE 6 — MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .contact-form-panel {
+    padding: 23px;
+    border-radius: 22px;
+  }
+
+  .contact-info-card {
+    padding: 17px;
+    gap: 12px;
+  }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .resume-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .resume-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .resume-document {
+    padding: 16px 8px;
+    max-height: 75vh;
+  }
+
+  .resume-viewer {
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-info-card,
+  .contact-icon,
+  .contact-input,
+  .contact-submit,
+  .footer-social,
+  .footer-top-button {
+    transition: none;
+  }
+
+  .contact-info-card:hover,
+  .contact-info-card:hover .contact-icon,
+  .contact-submit:hover,
+  .footer-social:hover,
+  .footer-top-button:hover {
+    transform: none;
+  }
+}

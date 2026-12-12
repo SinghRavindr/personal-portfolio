@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import {
@@ -25,11 +25,13 @@ import { useReducedMotion } from "motion/react";
 interface ProjectCarouselProps {
   children: ReactNode;
   titles: string[];
+  gallery?: "projects" | "achievements";
 }
 
 export default function ProjectCarousel({
   children,
   titles,
+  gallery = "projects",
 }: ProjectCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -244,9 +246,9 @@ export default function ProjectCarousel({
 
   return (
     <div
-      className="project-carousel"
+      className={`project-carousel ${gallery === "achievements" ? "achievement-carousel" : ""}`}
       role="region"
-      aria-label="Featured projects carousel"
+      aria-label={gallery === "achievements" ? "Achievements carousel" : "Featured projects carousel"}
       aria-roledescription="carousel"
     >
       {/* Project counter */}
@@ -258,7 +260,7 @@ export default function ProjectCarousel({
           <span className="h-px w-8 bg-violet-400/40" />
 
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
-            Project Gallery
+            {gallery === "achievements" ? "Milestone Gallery" : "Project Gallery"}
           </span>
 
         </div>
@@ -290,7 +292,7 @@ export default function ProjectCarousel({
           data-dragging={dragging}
           data-lenis-prevent
           tabIndex={0}
-          aria-label="Scroll through projects"
+          aria-label={`Scroll through ${gallery}`}
           className="project-carousel-track"
 
           onPointerDown={handlePointerDown}
@@ -371,7 +373,7 @@ export default function ProjectCarousel({
 
         <button
           type="button"
-          aria-label="Previous project"
+          aria-label={gallery === "achievements" ? "Previous achievement" : "Previous project"}
           disabled={active === 0}
           onClick={() => goTo(active - 1)}
           className="project-carousel-arrow"
@@ -413,7 +415,7 @@ export default function ProjectCarousel({
 
         <button
           type="button"
-          aria-label="Next project"
+          aria-label={gallery === "achievements" ? "Next achievement" : "Next project"}
           disabled={active === total - 1}
           onClick={() => goTo(active + 1)}
           className="project-carousel-arrow"
@@ -426,3 +428,4 @@ export default function ProjectCarousel({
     </div>
   );
 }
+

@@ -35,10 +35,12 @@ export default function CalcifyDemo() {
   const runId = useRef(0);
 
   useEffect(() => {
-    return () => {
-      runId.current++;
-    };
-  }, []);
+  return () => {
+    // Invalidate ongoing sorting animations on unmount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    runId.current++;
+  };
+}, []);
 
   const reset = () => {
     runId.current++;
