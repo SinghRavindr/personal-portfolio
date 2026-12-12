@@ -14,7 +14,13 @@ import {
   ChartNoAxesColumn,
 } from "lucide-react";
 
-import { FaGithub, FaPython, FaReact, FaJsSquare } from "react-icons/fa";
+import {
+  FaGithub,
+  FaPython,
+  FaReact,
+  FaJsSquare,
+  FaChrome,
+} from "react-icons/fa";
 
 import {
   SiVite,
@@ -22,15 +28,13 @@ import {
   SiFirebase,
   SiPandas,
   SiStreamlit,
-  SiNumpy,
   SiScikitlearn,
-  SiGooglechrome,
 } from "react-icons/si";
 
 import type { IconType } from "react-icons";
 import type { Project } from "@/data/projects";
 
-import SpotlightCard from "@/components/effects/SpotlightCard";
+import ProjectHoverCard from "@/components/effects/ProjectHoverCard";
 import MagneticButton from "@/components/effects/MagneticButton";
 
 const coverIcons = {
@@ -40,53 +44,122 @@ const coverIcons = {
   calcify: ChartNoAxesColumn,
 };
 
-const descriptions: Record<string, string> = {
-  "ai-leetcode-debugger":
-    "Context-aware AI debugging, hints and optimization directly inside LeetCode.",
+const presentation: Record<
+  string,
+  {
+    title: string;
+    accent: string;
+    description: string;
+    technologies: string[];
+  }
+> = {
+  "ai-leetcode-debugger": {
+    title: "AI LeetCode",
+    accent: "Debugger",
+    description:
+      "Context-aware AI debugging, intelligent hints and code optimization directly inside LeetCode.",
+    technologies: [
+      "React",
+      "Vite",
+      "Groq API",
+      "Chrome APIs",
+    ],
+  },
 
-  weatheriq:
-    "Weather intelligence, air quality monitoring and predictive analytics.",
+  weatheriq: {
+    title: "Weather",
+    accent: "IQ",
+    description:
+      "Weather intelligence, air quality monitoring and predictive analytics in one application.",
+    technologies: [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "Scikit-learn",
+    ],
+  },
 
-  lecturegoal:
-    "AI-powered learning resources, generated from educational lectures.",
+  lecturegoal: {
+    title: "Lecture",
+    accent: "Goal",
+    description:
+      "Transform educational lectures into structured notes, flashcards and interactive quizzes.",
+    technologies: [
+      "JavaScript",
+      "AI Integration",
+      "REST APIs",
+    ],
+  },
 
-  calcify:
-    "Explore mathematics and algorithms through interactive visualizations.",
+  calcify: {
+    title: "",
+    accent: "Calcify",
+    description:
+      "Explore mathematical concepts and algorithms through interactive visualizations.",
+    technologies: [
+      "Next.js",
+      "React",
+      "Firebase",
+    ],
+  },
 };
 
 const technologyIcons: Record<
   string,
-  { icon: IconType; color: string }
+  {
+    icon: IconType;
+    color: string;
+  }
 > = {
-  React: { icon: FaReact, color: "#61dafb" },
-  Python: { icon: FaPython, color: "#ffd343" },
-  JavaScript: { icon: FaJsSquare, color: "#f7df1e" },
-  Vite: { icon: SiVite, color: "#a78bfa" },
-  "Next.js": { icon: SiNextdotjs, color: "#ffffff" },
-  Firebase: { icon: SiFirebase, color: "#ffca28" },
-  Pandas: { icon: SiPandas, color: "#a78bfa" },
-  Streamlit: { icon: SiStreamlit, color: "#ff4b4b" },
-  NumPy: { icon: SiNumpy, color: "#60a5fa" },
-  "Scikit-learn": { icon: SiScikitlearn, color: "#f59e0b" },
-  "Chrome APIs": { icon: SiGooglechrome, color: "#4ade80" },
-};
+  React: {
+    icon: FaReact,
+    color: "#61dafb",
+  },
 
-const featuredTech: Record<string, string[]> = {
-  "ai-leetcode-debugger": [
-    "React", "Vite", "Groq API", "Chrome APIs",
-  ],
+  Python: {
+    icon: FaPython,
+    color: "#ffd343",
+  },
 
-  weatheriq: [
-    "Python", "Streamlit", "Pandas", "Scikit-learn",
-  ],
+  JavaScript: {
+    icon: FaJsSquare,
+    color: "#f7df1e",
+  },
 
-  lecturegoal: [
-    "JavaScript", "AI Integration", "REST APIs",
-  ],
+  Vite: {
+    icon: SiVite,
+    color: "#a78bfa",
+  },
 
-  calcify: [
-    "Next.js", "React", "Firebase",
-  ],
+  "Next.js": {
+    icon: SiNextdotjs,
+    color: "#ffffff",
+  },
+
+  Firebase: {
+    icon: SiFirebase,
+    color: "#ffca28",
+  },
+
+  Pandas: {
+    icon: SiPandas,
+    color: "#a78bfa",
+  },
+
+  Streamlit: {
+    icon: SiStreamlit,
+    color: "#ff4b4b",
+  },
+
+  "Scikit-learn": {
+    icon: SiScikitlearn,
+    color: "#f59e0b",
+  },
+
+  "Chrome APIs": {
+    icon: FaChrome,
+    color: "#4ade80",
+  },
 };
 
 export default function ProjectCard({
@@ -94,159 +167,220 @@ export default function ProjectCard({
 }: {
   project: Project;
 }) {
-  const imagePath = `/images/projects/${project.id}.png`;
+  const imageDirectory = path.join(
+    process.cwd(),
+    "public",
+    "images",
+    "projects"
+  );
 
-  const hasCover = existsSync(
+  const webpExists = existsSync(
     path.join(
-      process.cwd(),
-      "public",
-      "images",
-      "projects",
+      imageDirectory,
+      `${project.id}.webp`
+    )
+  );
+
+  const pngExists = existsSync(
+    path.join(
+      imageDirectory,
       `${project.id}.png`
     )
   );
+
+  const extension = webpExists
+    ? "webp"
+    : "png";
+
+  const hasCover = webpExists || pngExists;
+
+  const imagePath =
+    `/images/projects/${project.id}.${extension}`;
 
   const CoverIcon =
     coverIcons[
       project.id as keyof typeof coverIcons
     ] ?? Code2;
 
+  const info = presentation[project.id] ?? {
+    title: project.title,
+    accent: "",
+    description: project.description,
+    technologies: project.technologies,
+  };
+
+  const joinTitle =
+    project.id === "ai-leetcode-debugger"
+      ? " "
+      : "";
+
   return (
-    <SpotlightCard
-      accent={project.accent}
-      tilt={false}
-      className="group flex h-full flex-col"
+    <ProjectHoverCard
+      color={project.color}
+      className="flex h-full flex-col"
     >
-      {/* Project Cover */}
+      {/* Cover image */}
 
       <Link
         href={`/projects/${project.id}`}
         aria-label={`Explore ${project.title}`}
-        className="relative block aspect-[16/10] overflow-hidden border-b border-white/[0.07] bg-[#09090d]"
+        draggable={false}
+        className="project-cover-layer"
       >
+
         <div
-          className="absolute inset-0"
+          className="project-cover-image"
           style={{
-            background: `radial-gradient(ellipse at center, ${project.color}18, transparent 75%)`,
+            background: `radial-gradient(ellipse at center, ${project.color}18, #09090e 80%)`,
           }}
-        />
+        >
 
-        {hasCover ? (
-          <Image
-            src={imagePath}
-            alt={`${project.title} portfolio demonstration`}
-            fill
-            sizes="(max-width: 768px) 100vw, 640px"
-            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.035]"
-          />
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
+          {hasCover ? (
 
-            <CoverIcon
-              size={72}
-              strokeWidth={1}
-              style={{ color: project.color }}
-              className="transition-transform duration-500 group-hover:scale-110"
+            <Image
+              src={imagePath}
+              alt={`${project.title} portfolio demo preview`}
+              fill
+              unoptimized
+              draggable={false}
+              sizes="(max-width: 640px) 85vw, 480px"
+              className="project-cover-art"
             />
 
-            <span
-              className="mt-5 font-mono text-[10px] uppercase tracking-[0.25em]"
-              style={{ color: project.color }}
-            >
-              {project.title}
-            </span>
+          ) : (
 
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+
+              <CoverIcon
+                size={65}
+                strokeWidth={1}
+                style={{ color: project.color }}
+              />
+
+              <span className="mt-5 font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                {project.title}
+              </span>
+
+            </div>
+
+          )}
+
+          <div className="project-cover-overlay" />
+
+          <div className="project-cover-open">
+            <ArrowUpRight size={20} />
           </div>
-        )}
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
-
-        <div className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-0 backdrop-blur-lg transition-all duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-
-          <ArrowUpRight size={19} />
-
-        </div>
-
-        <div className="absolute bottom-3 left-4 rounded-md border border-white/10 bg-black/60 px-2.5 py-1.5 font-mono text-[9px] tracking-wider text-zinc-300 backdrop-blur-md">
-          PROJECT PREVIEW
         </div>
 
       </Link>
 
-      {/* Project Information */}
+      {/* Project information */}
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
+      <div className="project-info-layer flex flex-1 flex-col">
 
-        <span
-          className="font-mono text-[10px] uppercase tracking-[0.18em]"
-          style={{ color: project.color }}
-        >
-          Featured Project / {project.number}
-        </span>
+        <div className="flex items-center gap-2.5">
+
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{
+              backgroundColor: project.color,
+              boxShadow: `0 0 10px ${project.color}`,
+            }}
+          />
+
+          <span
+            className="font-mono text-[10px] uppercase tracking-[0.18em]"
+            style={{ color: project.color }}
+          >
+            Featured Project / {project.number}
+          </span>
+
+        </div>
 
         <Link
           href={`/projects/${project.id}`}
-          className="mt-3 block"
+          draggable={false}
+          className="block"
         >
 
-          <h3 className="text-xl font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white md:text-2xl">
-            {project.title}
+          <h3 className="project-card-title">
+
+            {info.title}
+
+            {joinTitle}
+
+            <span
+              className="italic"
+              style={{ color: project.color }}
+            >
+              {info.accent}.
+            </span>
+
           </h3>
 
         </Link>
 
-        <p className="mt-3 min-h-[48px] text-sm leading-6 text-zinc-400">
-          {descriptions[project.id] ?? project.description}
+        <p className="project-card-description">
+          {info.description}
         </p>
 
-        {/* Technology Badges */}
+        {/* Technology badges */}
 
         <div className="mt-5 flex flex-wrap gap-2">
 
-          {(featuredTech[project.id] ?? project.technologies)
-            .map((tech) => {
-              const item = technologyIcons[tech];
-              const Icon = item?.icon;
+          {info.technologies.map((technology) => {
+            const item =
+              technologyIcons[technology];
 
-              return (
-                <span
-                  key={tech}
-                  className="flex items-center gap-1.5 rounded-md border border-white/[0.07] bg-[#09090d] px-2.5 py-2 text-[10px] font-medium text-zinc-400 transition-all hover:-translate-y-0.5 hover:border-white/20 hover:text-white"
-                >
+            const Icon = item?.icon;
 
-                  {Icon ? (
-                    <Icon
-                      size={13}
-                      style={{ color: item.color }}
-                    />
-                  ) : (
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ background: project.color }}
-                    />
-                  )}
+            return (
+              <span
+                key={technology}
+                className="project-tech-badge"
+              >
 
-                  {tech}
+                {Icon ? (
 
-                </span>
-              );
-            })}
+                  <Icon
+                    size={14}
+                    style={{ color: item.color }}
+                  />
+
+                ) : (
+
+                  <span
+                    className="h-1.5 w-1.5 rounded-full"
+                    style={{
+                      backgroundColor: project.color,
+                    }}
+                  />
+
+                )}
+
+                {technology}
+
+              </span>
+            );
+          })}
 
         </div>
 
-        {/* Project Buttons */}
+        {/* Project buttons */}
 
-        <div className="mt-auto pt-7">
+        <div className="mt-auto pt-6">
 
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] pt-5">
 
-            <MagneticButton strength={0.12}>
+            <MagneticButton strength={0.18}>
 
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.025] px-4 py-2.5 text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-white"
+                draggable={false}
+                className="project-action-button"
               >
                 <FaGithub size={16} />
                 GitHub
@@ -254,19 +388,19 @@ export default function ProjectCard({
 
             </MagneticButton>
 
-            <MagneticButton strength={0.12}>
+            <MagneticButton strength={0.18}>
 
               <Link
                 href={`/projects/${project.id}`}
-                className="flex items-center gap-2 rounded-lg border px-4 py-2.5 text-xs font-medium transition-colors hover:bg-white/[0.06]"
-                style={{
-                  color: project.color,
-                  borderColor: `${project.color}30`,
-                  backgroundColor: `${project.color}08`,
-                }}
+                draggable={false}
+                className="project-action-button project-action-primary"
+                style={{ color: project.color }}
               >
+
                 View Project
+
                 <ArrowRight size={15} />
+
               </Link>
 
             </MagneticButton>
@@ -277,6 +411,6 @@ export default function ProjectCard({
 
       </div>
 
-    </SpotlightCard>
+    </ProjectHoverCard>
   );
 }
