@@ -6,5 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
+
+    sitemap:
+      "https://ravindra-singh-portfolio.vercel.app/sitemap.xml",
   };
 }

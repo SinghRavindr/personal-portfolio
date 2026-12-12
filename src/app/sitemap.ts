@@ -1,11 +1,8 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.SITE_URL;
-
-  if (!baseUrl) {
-    return [];
-  }
+  const baseUrl =
+    "https://ravindra-singh-portfolio.vercel.app";
 
   const projects = [
     "ai-leetcode-debugger",
