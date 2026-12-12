@@ -133,7 +133,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.06] py-6">
           <p className="text-xs text-zinc-500">
-            © {new Date().getFullYear()} Ravindra Singh.
+            © 2026 Ravindra Singh.
             Designed &amp; developed by me.
           </p>
 

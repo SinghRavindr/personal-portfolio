@@ -4,10 +4,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-import {
-  motion,
-  useReducedMotion,
-} from "motion/react";
+import { motion } from "motion/react";
+import useSafeReducedMotion from "@/hooks/useSafeReducedMotion";
 
 import {
   ArrowDown,
@@ -28,7 +26,7 @@ import MagneticButton from "@/components/effects/MagneticButton";
 import ScrollReveal from "@/components/effects/ScrollReveal";
 
 function RotatingRole() {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
 
   const [roleIndex, setRoleIndex] = useState(0);
   const [text, setText] = useState("");
@@ -98,7 +96,7 @@ export default function Hero({
 }: {
   hasPhoto?: boolean;
 }) {
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
 
   const socials = [
     {

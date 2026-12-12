@@ -18,13 +18,13 @@ export const profile = {
   degree: "B.Tech in Computer Science & Engineering",
   duration: "2024 — 2028",
   academicYear: "Third Year",
-  cgpa: "8.2",
+  cgpa: "8.07",
   location: "New Delhi, India",
 
   email: "ravindrasingh230822@gmail.com",
 
   github: "https://github.com/SinghRavindr",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/ravindra-singh-31041332b/",
   leetcode: "https://leetcode.com/u/Ravindra_Singh22/",
 
   photo: "/images/profile.jpg",
@@ -46,7 +46,7 @@ export const profile = {
   stats: {
     problems: "800+",
     projects: "10+",
-    mentored: "100+",
-    cgpa: "8.2",
+    mentored: "150+",
+    cgpa: "8.07",
   },
 };

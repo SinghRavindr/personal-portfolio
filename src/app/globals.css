@@ -1730,3 +1730,262 @@ a {
     transform: none;
   }
 }
+
+
+/* =========================================
+   STAGE 7 — RESPONSIVE REFINEMENTS
+========================================= */
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container-custom {
+  width: min(1280px, calc(100% - 96px));
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: clamp(75px, 8vw, 120px);
+}
+
+.display-font {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+main section {
+  scroll-margin-top: 90px;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+::selection {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.55);
+}
+
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #443454 #08080b;
+}
+
+body::-webkit-scrollbar {
+  width: 7px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #08080b;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #443454;
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: #7955b5;
+}
+
+/* =========================================
+   CAROUSEL INTERACTION
+========================================= */
+
+.project-carousel-track {
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+
+.project-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.project-carousel-slide {
+  min-width: 0;
+}
+
+.project-carousel-arrow,
+.project-carousel-dot {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   LARGE DISPLAYS
+========================================= */
+
+@media (min-width: 1600px) {
+  .container-custom {
+    width: min(1360px, calc(100% - 128px));
+  }
+
+  .section-padding {
+    padding-block: 130px;
+  }
+}
+
+/* =========================================
+   LAPTOPS
+========================================= */
+
+@media (max-width: 1200px) {
+  .container-custom {
+    width: calc(100% - 80px);
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+  .container-custom {
+    width: calc(100% - 56px);
+  }
+
+  .section-padding {
+    padding-block: 90px;
+  }
+}
+
+/* =========================================
+   MOBILE DEVICES
+========================================= */
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  .container-custom {
+    width: calc(100% - 36px);
+  }
+
+  .section-padding {
+    padding-block: 70px;
+  }
+
+  main section {
+    scroll-margin-top: 65px;
+  }
+
+  .display-font {
+    letter-spacing: -0.025em;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    min-height: 44px;
+  }
+
+  .project-carousel-slide {
+    width: min(360px, 78vw);
+  }
+
+  .achievement-carousel .project-carousel-slide {
+    width: min(330px, 78vw);
+  }
+
+  .contact-input {
+    font-size: 16px;
+  }
+
+  .resume-toolbar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .resume-controls button,
+  .resume-pagination button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact-action {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* =========================================
+   COMPACT MOBILE DEVICES
+========================================= */
+
+@media (max-width: 375px) {
+  .container-custom {
+    width: calc(100% - 28px);
+  }
+
+  .section-padding {
+    padding-block: 60px;
+  }
+
+  .contact-form-panel {
+    padding: 18px;
+  }
+
+  .contact-info-card {
+    padding: 14px;
+    gap: 10px;
+  }
+}
+
+/* =========================================
+   TOUCHSCREEN OPTIMIZATION
+========================================= */
+
+@media (hover: none) and (pointer: coarse) {
+  .contact-info-card:hover,
+  .contact-submit:hover,
+  .footer-social:hover,
+  .footer-top-button:hover {
+    transform: none;
+  }
+
+  .project-carousel-track {
+    cursor: auto;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .contact-submit {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

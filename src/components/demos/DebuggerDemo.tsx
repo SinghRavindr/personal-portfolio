@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import {
   motion,
   AnimatePresence,
-  useReducedMotion,
 } from "motion/react";
+
+import useSafeReducedMotion from "@/hooks/useSafeReducedMotion";
 
 import {
   Sparkles,
@@ -68,7 +69,7 @@ export default function DebuggerDemo() {
 
   const [displayText, setDisplayText] = useState("");
 
-  const reducedMotion = useReducedMotion();
+  const reducedMotion = useSafeReducedMotion();
 
   useEffect(() => {
     if (reducedMotion) return;
